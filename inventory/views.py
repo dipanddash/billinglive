@@ -39,8 +39,8 @@ class IngredientListCreateView(generics.ListCreateAPIView):
     serializer_class = IngredientSerializer
 
     def get_permissions(self):
-        if self.request.method == "POST": 
-            return [IsAdminRole()]
+        if self.request.method == "POST":
+            return [IsAdminOrStaff()]
         return [IsAuthenticated()]
 
 
